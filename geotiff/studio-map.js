@@ -16,6 +16,16 @@ export function createMap({container = 'map', controls = true} = {}) {
   viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#213945');
   viewer.imageryLayers.addImageryProvider(new Cesium.OpenStreetMapImageryProvider({maximumLevel: 18}));
 
+  if (controls) {
+    for (const [selector, direction] of [['#zoom-in', 1], ['#zoom-out', -1]]) {
+      document.querySelector(selector)?.addEventListener('click', () => {
+        viewer.camera.cancelFlight();
+        viewer.camera.zoomIn(direction * viewer.camera.positionCartographic.height * 0.35);
+        viewer.scene.requestRender();
+      });
+    }
+  }
+
   let current;
   let marker;
   const opacity = controls ? document.querySelector('#opacity') : null;

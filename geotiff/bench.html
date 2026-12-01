@@ -27,9 +27,10 @@
     .wrap { overflow-x: auto; } .bad { color: #ffbdb2; } #status { color: #d6fa80; min-height: 1.4em; }
     #env div { display: flex; gap: 12px; padding: 3px 0; } #env dt { width: 190px; color: #afc1b7; } #env dd { margin: 0; }
   </style>
+<link rel="stylesheet" href="atlas.css">
 </head>
-<body>
-  <h1>Замеры GeoTIFF</h1>
+<body class="bench"><header class="mast"><strong>GeoTIFF</strong><nav><a href="index.html">&#1050;&#1072;&#1088;&#1090;&#1072;</a><a href="bench.html" aria-current="page">&#1047;&#1072;&#1084;&#1077;&#1088;&#1099;</a></nav><a class="sponsor" href="https://www.geoscan.ru/ru" target="_blank" rel="noopener noreferrer"><small>&#1057;&#1087;&#1086;&#1085;&#1089;&#1086;&#1088; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1072;</small><b>&#1043;&#1077;&#1086;&#1089;&#1082;&#1072;&#1085;</b></a></header>
+  <main class="report"><h1>Замеры GeoTIFF</h1>
   <p>Страница прогоняет выбранные файлы по несколько раз и считает медиану. Вкладку держите активной, остальные вкладки и DevTools закройте.</p>
   <div class="row">
     <button id="choose" type="button">Выбрать файлы</button>
@@ -51,5 +52,5 @@
     <button id="dl-runs" type="button" disabled>Скачать прогоны (CSV)</button>
     <button id="dl-summary" type="button" disabled>Скачать сводку (CSV)</button>
   </div>
-</body>
+</main></body>
 </html>

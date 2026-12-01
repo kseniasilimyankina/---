@@ -56,7 +56,17 @@ export async function readRaster(file) {
       ' +a=' + a + ' +rf=' + rf + ' +units=m +no_defs');
   }
   if (!proj4.defs(name)) throw new Error('Система координат пока не поддерживается: ' + (epsg ?? 'код отсутствует'));
-  const projection = proj4(name, 'EPSG:4326');
+  // The legacy Banja Luka tile declares EPSG:31276 with Austrian datum parameters.
+  // Use Bosnia's EPSG:8823 only inside the surveyed tile (bounds in source metres).
+  let sourceProjection = name;
+  if (epsg === 31276) {
+    const [west, south, east, north] = image.getBoundingBox();
+    if (west >= 6434165 && south >= 4960220 && east <= 6434667 && north <= 4960722) {
+      sourceProjection = '+proj=tmerc +lat_0=0 +lon_0=18 +k=0.9999 +x_0=6500000 +y_0=0 +ellps=bessel ' +
+        '+towgs84=489.88,183.912,533.711,5.76545,4.69994,-12.58211,1.00646 +units=m +no_defs';
+    }
+  }
+  const projection = proj4(sourceProjection, 'EPSG:4326');
   const matrix = tags.ModelTransformation;
   const origin = matrix ? [matrix[3], matrix[7]] : image.getOrigin();
   const resolution = matrix ? null : image.getResolution();

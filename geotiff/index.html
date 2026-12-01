@@ -12,13 +12,13 @@
   <script defer src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/proj4@2.15.0/dist/proj4.js"></script>
   <script type="module" src="studio.js"></script>
+<link rel="stylesheet" href="atlas.css">
 </head>
-<body>
+<body class="index"><header class="mast"><strong>GeoTIFF</strong><nav><a href="index.html" aria-current="page">&#1050;&#1072;&#1088;&#1090;&#1072;</a><a href="bench.html">&#1047;&#1072;&#1084;&#1077;&#1088;&#1099;</a></nav><a class="sponsor" href="https://www.geoscan.ru/ru" target="_blank" rel="noopener noreferrer"><small>&#1057;&#1087;&#1086;&#1085;&#1089;&#1086;&#1088; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1072;</small><b>&#1043;&#1077;&#1086;&#1089;&#1082;&#1072;&#1085;</b></a></header>
   <main>
-    <div id="map" aria-label="Интерактивная карта"></div>
+    <div class="map-area"><div id="map" aria-label="Интерактивная карта"></div><div class="map-tools"><button id="zoom-in" aria-label="&#1055;&#1088;&#1080;&#1073;&#1083;&#1080;&#1079;&#1080;&#1090;&#1100;">+</button><button id="zoom-out" aria-label="&#1054;&#1090;&#1076;&#1072;&#1083;&#1080;&#1090;&#1100;">&minus;</button></div></div>
     <aside aria-label="Управление слоями">
-      <header><span class="mark" aria-hidden="true">◎</span><div><h1>GeoTIFF</h1><p>Просмотр карты</p></div></header>
-      <p><a href="bench.html" style="color:#d6fa80">Открыть страницу замеров</a></p>
+      <h1>&#1057;&#1083;&#1086;&#1080; &#1082;&#1072;&#1088;&#1090;&#1099;</h1>
       <section class="upload" id="drop" aria-label="Загрузка файла">
         <button id="choose" type="button">Открыть GeoTIFF</button>
         <input id="file" type="file" accept=".tif,.tiff" hidden>
